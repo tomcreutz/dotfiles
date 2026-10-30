@@ -90,10 +90,6 @@ option, then run `./install.sh hyprland`. The module installs SilentSDDM from th
 AUR using `paru` or `yay`, links the desktop configs, and does not require a
 prior Plasma installation.
 
-To remove Orca and the old Herdr TUI (including their Claude Code hooks and
-OpenCode plugins) from a machine that still has them, run
-`migrations/orca-to-herdr/migrate.sh` once.
-
 ## Structure
 
 ```

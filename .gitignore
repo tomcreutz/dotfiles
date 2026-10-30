@@ -8,3 +8,6 @@ config/uwsm/env.local
 # NAS credentials are generated locally and must never enter the repository
 config/nas/*.credentials
 config/nas/*.credentials.*
+
+# Runtime logs written by pi extensions
+config/pi/agent/extensions/*/logs/
