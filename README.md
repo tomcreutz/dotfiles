@@ -58,6 +58,7 @@ Install specific modules only:
 - **Obsidian** - Note-taking and knowledge base
 - **Element** - Matrix chat client
 - **Zoom** - Video conferencing
+- **Visual Studio Code** - Microsoft build (`visual-studio-code-bin` on Arch, replaces Code - OSS; `code` from the Microsoft repo on Ubuntu)
 - **GIMP** - Image editor
 - **Thunderbird** - Email client
 

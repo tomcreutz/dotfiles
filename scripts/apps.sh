@@ -24,11 +24,25 @@ collect_apps() {
             echo "deb [signed-by=/usr/share/keyrings/element-io-archive-keyring.gpg] https://packages.element.io/debian/ default main" | sudo tee /etc/apt/sources.list.d/element-io.list
         fi
 
-        queue_pkg spotify-client element-desktop gimp thunderbird
+        # Set up Microsoft VS Code repo (the package may also ship vscode.sources itself)
+        if [ ! -f /etc/apt/sources.list.d/vscode.list ] && [ ! -f /etc/apt/sources.list.d/vscode.sources ]; then
+            info "Adding Microsoft VS Code apt repository..."
+            curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft.gpg
+            echo "deb [arch=amd64,arm64,armhf signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/code stable main" | sudo tee /etc/apt/sources.list.d/vscode.list
+        fi
+
+        queue_pkg spotify-client element-desktop gimp thunderbird code
 
     elif [ "$PKG_MANAGER" = "pacman" ]; then
+        # The Microsoft build conflicts with the OSS build ("code"); the AUR
+        # helper would refuse the swap under --noconfirm, so remove it first.
+        if pacman -Qq code &>/dev/null; then
+            info "Removing Code - OSS (replaced by visual-studio-code-bin)..."
+            sudo pacman -Rns --noconfirm code
+        fi
+
         queue_pkg gimp thunderbird
-        queue_aur google-chrome spotify obsidian element-desktop zoom
+        queue_aur google-chrome spotify obsidian element-desktop zoom visual-studio-code-bin
     fi
 }
 
