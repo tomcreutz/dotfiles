@@ -109,3 +109,7 @@ unset -f _zellij_auto_start
 
 # Pi
 export PATH="/home/tom/.pi/agent/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/tom/.local/bin:$PATH"

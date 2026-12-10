@@ -206,6 +206,7 @@ setup_ai() {
         link_config_path "$dotfiles_dir/config/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md" "Claude Code"
         link_config_path "$dotfiles_dir/config/claude/settings.json" "$HOME/.claude/settings.json" "Claude Code"
         link_config_path "$dotfiles_dir/config/claude/hooks" "$HOME/.claude/hooks" "Claude Code"
+        link_config_path "$dotfiles_dir/config/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh" "Claude Code"
         success "Linked Claude Code config"
     fi
 
